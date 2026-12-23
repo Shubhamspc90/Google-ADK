@@ -1,0 +1,27 @@
+Prompt 1: Create FastAPI Todo App
+
+Create a FastAPI todo app in app.py with an in-memory list. Each todo has an id, title, description and completed (default false). Add endpoints to create, list, get, update and delete todos, returning 404 for missing ids. Write pytest tests in test_app.py using TestClient, with a fixture that resets the data between tests. Run the tests and include the pytest summary line in your answer.
+
+Prompt 2: Add SQLite Database
+
+Replace the in-memory list with SQLite using the standard sqlite3 module. Read the database path from a DB_PATH environment variable, defaulting to todos.db. In the tests, give every test its own fresh database using pytest's tmp_path and monkeypatch, so running the tests never touches todos.db. Don't add any function to app.py that deletes all data. Run the tests and include the pytest summary line.
+
+Prompt 3: Add Toggle Endpoint
+
+Add a PATCH /todos/{id}/toggle endpoint that flips a todo's completed status and returns the updated todo, with a 404 for missing ids. Add only this one route. Write tests for toggling in both directions and for the 404 case. Run the tests and include the pytest summary line.
+
+Prompt 4: Create Frontend UI
+
+Create static/index.html using plain JavaScript and no frameworks. It should list todos, add a todo, toggle completed (with a strikethrough for completed items) and delete a todo, all through the API. Serve it from FastAPI at /. Build every file path from Path(__file__).parent, so the app works from any folder. Add a test that / returns HTML. Run the tests and include the pytest summary line.
+
+Prompt 5: Start Server and Check API
+
+Use start_server to run the app, then use check_url to call / and /todos/ and show me the responses. Leave the server running.
+
+Prompt 6: Add Gitignore, README and Commit
+
+Add a .gitignore that excludes *.db, __pycache__/, .pytest_cache/ and virtual environments. Write a README.md covering features, API endpoints, setup, running the app and running the tests, plus a requirements.txt. Then run git init, add everything and commit with the message "Add FastAPI todo app with SQLite and UI". Show me git status and git log --stat afterwards.
+
+Prompt 7: Push Project to GitHub
+
+Get the list of files tracked by git with git ls-files, then push exactly those files to the main branch of my GitHub repo Shubhamspc90/adk-todo-app in a single commit with the message "Add FastAPI todo app with SQLite and UI". Then use get_file_contents to list the repo's root folder and confirm the files are there.
