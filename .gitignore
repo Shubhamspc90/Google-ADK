@@ -5,3 +5,4 @@ __pycache__/
 .env.*
 !.env.example
 .adk/
+/memory_demo/cafe_memory.db
